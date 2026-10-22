@@ -67,6 +67,7 @@ changelog entry.
 
 ### Fixed
 
+- On macOS, implement the surrounding text capability.
 - Fix `RgbaIcon::new` and `CustomCursorSource::from_rgba` rejecting every valid
   RGBA buffer.
 - On macOS, fix text selected from the Character Viewer not producing an IME commit.
