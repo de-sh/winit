@@ -464,6 +464,16 @@ define_class!(
                     *self.ivars().input_source.borrow_mut() = self.current_input_source();
                     self.queue_event(WindowEvent::Ime(Ime::Enabled));
                 }
+                // The press-and-hold accent popup also takes this path, and uses
+                // `replacementRange` to replace the held character.
+                if let Some((before_bytes, after_bytes)) =
+                    self.compute_delete_surrounding_from_range(replacement_range)
+                {
+                    self.queue_event(WindowEvent::Ime(Ime::DeleteSurrounding {
+                        before_bytes,
+                        after_bytes,
+                    }));
+                }
                 self.queue_event(WindowEvent::Ime(Ime::Commit(string)));
                 self.ivars().ime_state.set(ImeState::Ground);
             } else if has_marked {
